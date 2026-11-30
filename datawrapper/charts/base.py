@@ -744,6 +744,7 @@ class BaseChart(BaseModel):
         border_color: str | None = None,
         logo: Literal["auto", "on", "off"] = "auto",
         logo_id: str | None = None,
+        theme: str | None = None,
         dark: bool = False,
         ligatures: bool = True,
         full_vector: bool = False,
@@ -764,6 +765,7 @@ class BaseChart(BaseModel):
             border_color: Color of the border (e.g., "#FFFFFF"). If not specified, uses chart background color.
             logo: Logo display mode: "auto", "on", or "off".
             logo_id: Custom logo ID (pattern: ^[a-zA-Z0-9-]+$).
+            theme: Theme slug to render the export with, overriding the chart's own theme. The chart itself is not modified.
             dark: If True, exports in dark mode.
             ligatures: If True (default), enables typography ligatures.
             full_vector: If True, exports as full vector output.
@@ -782,6 +784,8 @@ class BaseChart(BaseModel):
             >>> chart = LineChart.get(chart_id="abc123")
             >>> png_data = chart.export_png(zoom=3, transparent=True)
             >>> Path("chart.png").write_bytes(png_data)
+            >>> # Render with a different theme without modifying the chart
+            >>> themed = chart.export_png(theme="my-other-theme")
         """
         if not self.chart_id:
             raise ValueError(
@@ -813,6 +817,8 @@ class BaseChart(BaseModel):
             params["borderColor"] = border_color
         if logo_id is not None:
             params["logoId"] = logo_id
+        if theme is not None:
+            params["theme"] = theme
 
         # Make the API request
         response = client.get(
@@ -841,6 +847,7 @@ class BaseChart(BaseModel):
         border_color: str | None = None,
         logo: Literal["auto", "on", "off"] = "auto",
         logo_id: str | None = None,
+        theme: str | None = None,
         dark: bool = False,
         ligatures: bool = True,
         full_vector: bool = False,
@@ -863,6 +870,7 @@ class BaseChart(BaseModel):
             border_color: Color of the border (e.g., "#FFFFFF"). If not specified, uses chart background color.
             logo: Logo display mode: "auto", "on", or "off".
             logo_id: Custom logo ID (pattern: ^[a-zA-Z0-9-]+$).
+            theme: Theme slug to render the export with, overriding the chart's own theme. The chart itself is not modified.
             dark: If True, exports in dark mode.
             ligatures: If True (default), enables typography ligatures.
             full_vector: If True, exports as full vector output.
@@ -919,6 +927,8 @@ class BaseChart(BaseModel):
             params["borderColor"] = border_color
         if logo_id is not None:
             params["logoId"] = logo_id
+        if theme is not None:
+            params["theme"] = theme
 
         # Make the API request
         response = client.get(
@@ -945,6 +955,7 @@ class BaseChart(BaseModel):
         border_color: str | None = None,
         logo: Literal["auto", "on", "off"] = "auto",
         logo_id: str | None = None,
+        theme: str | None = None,
         dark: bool = False,
         ligatures: bool = True,
         full_vector: bool = False,
@@ -965,6 +976,7 @@ class BaseChart(BaseModel):
             border_color: Color of the border (e.g., "#FFFFFF"). If not specified, uses chart background color.
             logo: Logo display mode: "auto", "on", or "off".
             logo_id: Custom logo ID (pattern: ^[a-zA-Z0-9-]+$).
+            theme: Theme slug to render the export with, overriding the chart's own theme. The chart itself is not modified.
             dark: If True, exports in dark mode.
             ligatures: If True (default), enables typography ligatures.
             full_vector: If True, exports as full vector output.
@@ -1014,6 +1026,8 @@ class BaseChart(BaseModel):
             params["borderColor"] = border_color
         if logo_id is not None:
             params["logoId"] = logo_id
+        if theme is not None:
+            params["theme"] = theme
 
         # Make the API request
         response = client.get(
