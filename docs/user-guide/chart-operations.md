@@ -175,3 +175,13 @@ Some chart types, such as bar charts, stacked bar charts and arrow plots, size t
 height = "auto" if chart.sizes_own_height else 846
 png_data = chart.export_png(width=930, height=height)
 ```
+
+To make several sizes at once, use `export_variants`. It takes a name for each `(width, height)` pair and returns a dictionary of name to bytes. Charts that size their own height are exported with `height="auto"` automatically. Extra options such as `theme` apply to every export, and `format="svg"` switches the output:
+
+```python
+files = chart.export_variants(
+    {"square": (1080, 1080), "tall": (1080, 1920)},
+    theme="my-other-theme",
+)
+Path("square.png").write_bytes(files["square"])
+```
