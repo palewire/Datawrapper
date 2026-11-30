@@ -168,3 +168,10 @@ png_data = chart.export_png(width=930, height="auto")
 png_cmyk = chart.export_png(unit="mm", mode="cmyk")
 svg_data = chart.export_svg(width=720, height="auto")
 ```
+
+Some chart types, such as bar charts, stacked bar charts and arrow plots, size their own height from their data. Check the `sizes_own_height` attribute to decide whether to export with `height="auto"`:
+
+```python
+height = "auto" if chart.sizes_own_height else 846
+png_data = chart.export_png(width=930, height=height)
+```
